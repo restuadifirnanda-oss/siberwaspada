@@ -146,9 +146,49 @@ document.getElementById("checkForm").addEventListener("submit",function(e){
  result.textContent="Pencarian "+type+" untuk "+keyword+" belum terhubung ke database. Fitur pemeriksaan akan diaktifkan setelah integrasi server.";
 });
 
-document.getElementById("reportForm").addEventListener("submit",function(e){
- e.preventDefault();
- alert("Formulir contoh berhasil diperiksa. Laporan belum dikirim atau disimpan.");
+const SUPABASE_URL = "https://mwqvualcdgqfxoauhjen.supabase.co";
+const SUPABASE_KEY = "sb_publishable_wpQkSOOj32fe7-UeNgN-pw_AYw-3vxS";
+
+document.getElementById("reportForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const reportType = document.getElementById("reportType").value.trim();
+  const reportedValue = document.getElementById("reportedValue").value.trim();
+  const description = document.getElementById("description").value.trim();
+
+  if (!reportType || !reportedValue || !description) {
+    alert("Mohon lengkapi semua kolom.");
+    return;
+  }
+
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/reports`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_KEY,
+        "Authorization": `Bearer ${SUPABASE_KEY}`,
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify({
+        report_type: reportType,
+        reported_value: reportedValue,
+        description: description,
+        status: "pending"
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    alert("Laporan berhasil dikirim dan menunggu verifikasi.");
+    this.reset();
+
+  } catch (error) {
+    console.error(error);
+    alert("Laporan gagal dikirim. Silakan coba lagi.");
+  }
 });
 </script>
 

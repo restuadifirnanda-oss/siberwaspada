@@ -129,50 +129,191 @@ select option {
 
 input:focus,
 select:focus,
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "SF Pro Display", "Segoe UI", sans-serif;
+  color: #f5f7ff;
+  background:
+    radial-gradient(ellipse at 15% 5%, #193e70 0%, transparent 45%),
+    linear-gradient(145deg, #080d19, #101a2d 60%, #080d19);
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 30px 18px 22px;
+  background: rgba(255,255,255,.055);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+header h2 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+header p {
+  color: #a9bad4;
+  font-size: 13px;
+}
+
+nav {
+  position: sticky;
+  top: 8px;
+  z-index: 10;
+  width: fit-content;
+  max-width: 96%;
+  margin: 13px auto;
+  padding: 12px 18px;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 40px;
+  background: rgba(255,255,255,.10);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 5px 18px rgba(0,0,0,.15);
+}
+
+nav a {
+  color: #dceaff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+nav a:hover {
+  color: #70d7ff;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
+}
+
+.hero {
+  padding: 38px 25px;
+  border-radius: 26px;
+  border: 1px solid rgba(255,255,255,.22);
+  background: linear-gradient(
+    135deg,
+    rgba(83,166,255,.22),
+    rgba(255,255,255,.055)
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.17);
+}
+
+.hero h1 {
+  font-size: clamp(29px, 6vw, 43px);
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+}
+
+.hero p {
+  color: #c0cee3;
+  line-height: 1.8;
+}
+
+.card {
+  margin-top: 20px;
+  padding: 23px;
+  border-radius: 23px;
+  border: 1px solid rgba(255,255,255,.17);
+  background: rgba(255,255,255,.075);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.15);
+}
+
+.card h3 {
+  color: #f5f8ff;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 13px;
+  background: rgba(4,12,27,.55);
+  color: white;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #91a3bd;
+}
+
+select option {
+  background: #101a2d;
+  color: white;
+}
+
+input:focus,
+select:focus,
 textarea:focus {
-  outline: 2px solid #4b9ee8;
-  border-color: transparent;
+  border-color: #55c7ff;
+  outline: 2px solid rgba(85,199,255,.15);
 }
 
 button {
   width: 100%;
   padding: 14px;
-  margin-top: 8px;
-  background: #3589e8;
+  margin-top: 9px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 14px;
   color: white;
-  border: 0;
-  border-radius: 12px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-}
-
-button:hover {
-  background: #4a9bf3;
+  background: linear-gradient(135deg, #238bfa, #536bff);
+  box-shadow: 0 5px 15px rgba(35,139,250,.2);
 }
 
 .note {
+  color: #9aabc3;
   font-size: 12px;
-  color: #9eafc5;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .result {
   display: none;
   margin-top: 14px;
-  padding: 14px;
-  background: #1b3553;
-  border: 1px solid #35577c;
-  border-radius: 12px;
-  color: #e4f1ff;
-  line-height: 1.6;
+  padding: 15px;
+  border-radius: 15px;
+  border: 1px solid rgba(255,255,255,.15);
+  background: rgba(80,160,255,.12);
+  color: #e2efff;
+  line-height: 1.7;
 }
 
 footer {
   text-align: center;
-  padding: 28px 18px;
-  color: #94a7c0;
+  padding: 30px 18px;
+  color: #8fa2bd;
   font-size: 12px;
-  border-top: 1px solid #26364d;
+  border-top: 1px solid rgba(255,255,255,.09);
 }
 
 @media (max-width: 600px) {
@@ -181,17 +322,14 @@ footer {
   }
 
   .hero {
-    padding: 25px 19px;
-  }
-
-  .hero h1 {
-    font-size: 26px;
+    padding: 29px 20px;
   }
 
   .card {
-    padding: 18px;
+    padding: 19px;
   }
 }
+
 
 </style>
 </head>

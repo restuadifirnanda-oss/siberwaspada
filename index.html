@@ -1,1 +1,157 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiberWaspada - Cek Penipuan Online</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f6fb;
+ color:#172033;
+}
+header{
+ background:#101d35;
+ color:white;
+ padding:22px 18px;
+}
+header h2{margin:0}
+header p{color:#cbd5e1;font-size:13px}
+nav{
+ background:#172b4d;
+ padding:12px;
+ display:flex;
+ gap:18px;
+ overflow-x:auto;
+}
+nav a{color:white;text-decoration:none;font-size:13px}
+main{max-width:760px;margin:auto;padding:20px}
+.hero{
+ background:#10213c;
+ color:white;
+ padding:26px 20px;
+ border-radius:14px;
+}
+.hero h1{font-size:27px}
+.hero p{color:#cbd5e1;line-height:1.6}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:13px;
+ margin-top:18px;
+ box-shadow:0 3px 12px #0000000b;
+}
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border:1px solid #d7deea;
+ border-radius:8px;
+ font-size:14px;
+}
+button{
+ width:100%;
+ padding:13px;
+ background:#1769e0;
+ color:white;
+ border:0;
+ border-radius:8px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.note{font-size:12px;color:#64748b;line-height:1.5}
+.result{
+ display:none;
+ margin-top:14px;
+ padding:13px;
+ background:#eff6ff;
+ border-radius:8px;
+ line-height:1.6;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#64748b;
+ font-size:12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>🛡️ SiberWaspada</h2>
+<p>Kenali Penipuan. Lindungi Sesama.</p>
+</header>
+
+<nav>
+<a href="#beranda">Beranda</a>
+<a href="#periksa">Periksa</a>
+<a href="#lapor">Lapor</a>
+<a href="#tentang">Tentang</a>
+</nav>
+
+<main>
+<section class="hero" id="beranda">
+<h1>Waspada Penipuan Online</h1>
+<p>Periksa informasi yang mencurigakan dan bantu melindungi masyarakat dari dugaan penipuan digital.</p>
+</section>
+
+<section class="card" id="periksa">
+<h3>🔎 Periksa Informasi</h3>
+<form id="checkForm">
+<select id="type">
+<option>Nomor rekening</option>
+<option>Nomor telepon</option>
+<option>Username media sosial</option>
+<option>Link website</option>
+</select>
+<input id="keyword" placeholder="Masukkan informasi yang diperiksa" required>
+<button type="submit">Periksa Sekarang</button>
+</form>
+<div class="result" id="result"></div>
+<p class="note">Pemeriksaan akan menggunakan database laporan yang tersedia. Hasil yang belum terverifikasi bukan bukti bahwa seseorang melakukan penipuan.</p>
+</section>
+
+<section class="card" id="lapor">
+<h3>📝 Laporkan Dugaan Penipuan</h3>
+<form id="reportForm">
+<input id="reportType" placeholder="Jenis penipuan" required>
+<input id="reportValue" placeholder="Nomor rekening / nomor telepon / username" required>
+<textarea id="description" rows="4" placeholder="Ceritakan kronologi kejadian" required></textarea>
+<button type="submit">Kirim Laporan</button>
+</form>
+<p class="note">Versi awal ini belum mengirim laporan ke server. Jangan masukkan NIK, alamat rumah, password, atau data sensitif di sini.</p>
+</section>
+
+<section class="card" id="tentang">
+<h3>Tentang SiberWaspada</h3>
+<p>SiberWaspada merupakan proyek informasi dan pelaporan dugaan penipuan digital untuk membantu masyarakat lebih waspada saat bertransaksi online.</p>
+</section>
+</main>
+
+<footer>
+© 2026 SiberWaspada. Kenali Penipuan, Lindungi Sesama.
+</footer>
+
+<script>
+document.getElementById("checkForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const type=document.getElementById("type").value;
+ const keyword=document.getElementById("keyword").value.trim();
+ const result=document.getElementById("result");
+ result.style.display="block";
+ result.textContent="Pencarian "+type+" untuk "+keyword+" belum terhubung ke database. Fitur pemeriksaan akan diaktifkan setelah integrasi server.";
+});
+
+document.getElementById("reportForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ alert("Formulir contoh berhasil diperiksa. Laporan belum dikirim atau disimpan.");
+});
+</script>
+
+</body>
+</html>
+

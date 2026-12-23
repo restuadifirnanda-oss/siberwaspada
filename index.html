@@ -18,226 +18,178 @@ html {
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont,
-    "SF Pro Display", "Segoe UI", sans-serif;
-  color: #f5f7ff;
-  background:
-    radial-gradient(ellipse at 15% 10%, #193e70 0%, transparent 45%),
-    radial-gradient(ellipse at 90% 45%, #183b60 0%, transparent 45%),
-    linear-gradient(145deg, #080d19, #101a2d 55%, #080d19);
-  min-height: 100vh;
+    "Segoe UI", Arial, sans-serif;
+  background: #0c1424;
+  color: #edf4ff;
 }
 
 header {
-  text-align: center;
-  padding: 35px 18px 24px;
-  background: rgba(255,255,255,.045);
-  border-bottom: 1px solid rgba(255,255,255,.12);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
+  background: #111e32;
+  color: white;
+  padding: 25px 18px;
+  border-bottom: 1px solid #26364d;
 }
 
 header h2 {
   margin: 0;
-  font-size: 27px;
-  font-weight: 750;
-  letter-spacing: -1px;
+  font-size: 25px;
+  letter-spacing: -.7px;
 }
 
 header p {
-  color: #a9bad4;
+  color: #aabbd1;
   font-size: 13px;
 }
 
 nav {
   position: sticky;
-  top: 10px;
+  top: 8px;
   z-index: 10;
   width: fit-content;
-  max-width: 95%;
-  margin: 15px auto;
-  padding: 12px 20px;
+  max-width: 96%;
+  margin: 12px auto;
+  padding: 12px 17px;
   display: flex;
-  justify-content: center;
-  gap: 22px;
+  gap: 20px;
   overflow-x: auto;
-  border: 1px solid rgba(255,255,255,.18);
-  border-radius: 50px;
-  background: rgba(255,255,255,.10);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-  box-shadow: 0 8px 30px rgba(0,0,0,.2);
+  background: #1a2940;
+  border: 1px solid #34445c;
+  border-radius: 30px;
 }
 
 nav a {
   color: #dceaff;
   text-decoration: none;
   font-size: 13px;
-  font-weight: 600;
   white-space: nowrap;
-  transition: .25s;
 }
 
 nav a:hover {
-  color: #70d7ff;
+  color: #73caff;
 }
 
 main {
-  max-width: 850px;
+  max-width: 760px;
   margin: auto;
-  padding: 20px;
+  padding: 18px;
 }
 
 .hero {
-  position: relative;
-  overflow: hidden;
-  padding: 45px 28px;
-  border-radius: 28px;
-  border: 1px solid rgba(255,255,255,.22);
-  background:
-    linear-gradient(135deg,
-      rgba(83,166,255,.22),
-      rgba(255,255,255,.055));
-  backdrop-filter: blur(30px);
-  -webkit-backdrop-filter: blur(30px);
-  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  background: linear-gradient(135deg, #1b3b61, #152840);
+  color: white;
+  padding: 30px 22px;
+  border: 1px solid #365372;
+  border-radius: 22px;
 }
 
 .hero h1 {
-  font-size: clamp(29px, 6vw, 43px);
-  letter-spacing: -1.5px;
-  line-height: 1.15;
+  font-size: 29px;
+  letter-spacing: -1px;
 }
 
 .hero p {
-  color: #c0cee3;
-  line-height: 1.8;
-  max-width: 570px;
+  color: #c2d2e7;
+  line-height: 1.7;
 }
 
 .card {
-  margin-top: 22px;
-  padding: 25px;
-  border-radius: 25px;
-  border: 1px solid rgba(255,255,255,.16);
-  background: rgba(255,255,255,.075);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-  box-shadow: 0 12px 40px rgba(0,0,0,.18);
+  background: #152238;
+  padding: 21px;
+  border: 1px solid #293d59;
+  border-radius: 19px;
+  margin-top: 18px;
 }
 
 .card h3 {
-  font-size: 19px;
-  letter-spacing: -.4px;
+  color: #f0f6ff;
 }
 
-input, select, textarea {
+input,
+select,
+textarea {
   width: 100%;
-  padding: 15px;
-  margin: 9px 0;
-  border: 1px solid rgba(255,255,255,.16);
-  border-radius: 15px;
-  background: rgba(4,12,27,.55);
+  padding: 14px;
+  margin: 8px 0;
+  border: 1px solid #354762;
+  border-radius: 12px;
+  background: #0e192b;
   color: white;
   font-size: 14px;
-  font-family: inherit;
-  outline: none;
-  transition: .25s;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #8799b2;
+  color: #91a2ba;
 }
 
 select option {
-  background: #101a2d;
+  background: #152238;
   color: white;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: #55c7ff;
-  box-shadow: 0 0 0 3px rgba(85,199,255,.13);
+  outline: 2px solid #4b9ee8;
+  border-color: transparent;
 }
 
 button {
   width: 100%;
-  padding: 15px;
-  margin-top: 10px;
-  border: 1px solid rgba(255,255,255,.25);
-  border-radius: 15px;
+  padding: 14px;
+  margin-top: 8px;
+  background: #3589e8;
   color: white;
-  font-size: 14px;
+  border: 0;
+  border-radius: 12px;
   font-weight: 700;
   cursor: pointer;
-  background: linear-gradient(135deg, #238bfa, #536bff);
-  box-shadow: 0 8px 25px rgba(35,139,250,.25);
-  transition: .25s;
 }
 
 button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(35,139,250,.4);
+  background: #4a9bf3;
 }
 
 .note {
-  color: #9aabc3;
   font-size: 12px;
-  line-height: 1.7;
+  color: #9eafc5;
+  line-height: 1.6;
 }
 
 .result {
   display: none;
-  margin-top: 15px;
-  padding: 16px;
-  border-radius: 16px;
-  border: 1px solid rgba(255,255,255,.15);
-  background: rgba(80,160,255,.12);
-  color: #e2efff;
-  line-height: 1.7;
+  margin-top: 14px;
+  padding: 14px;
+  background: #1b3553;
+  border: 1px solid #35577c;
+  border-radius: 12px;
+  color: #e4f1ff;
+  line-height: 1.6;
 }
 
 footer {
   text-align: center;
-  padding: 35px 20px;
-  color: #8fa2bd;
+  padding: 28px 18px;
+  color: #94a7c0;
   font-size: 12px;
-  border-top: 1px solid rgba(255,255,255,.09);
+  border-top: 1px solid #26364d;
 }
 
 @media (max-width: 600px) {
-  header {
-    padding: 28px 15px 18px;
-  }
-
-  nav {
-    gap: 17px;
-    padding: 12px 16px;
-  }
-
   main {
-    padding: 14px;
+    padding: 13px;
   }
 
   .hero {
-    padding: 32px 21px;
-    border-radius: 23px;
+    padding: 25px 19px;
+  }
+
+  .hero h1 {
+    font-size: 26px;
   }
 
   .card {
-    padding: 20px;
-    border-radius: 21px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *, *::before, *::after {
-    transition: none !important;
+    padding: 18px;
   }
 }
 

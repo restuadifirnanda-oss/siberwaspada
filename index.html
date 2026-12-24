@@ -385,6 +385,45 @@ footer {
 
 <script>
 
+const reportForm = document.getElementById("reportForm");
+
+if (reportForm) {
+  reportForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const report_type = document.getElementById("reportType").value.trim();
+    const reported_value = document.getElementById("reportValue").value.trim();
+    const description = document.getElementById("description").value.trim();
+
+    try {
+      const response = await fetch("/api/reports", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          report_type,
+          reported_value,
+          description
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Gagal mengirim laporan");
+      }
+
+      alert("Laporan berhasil dikirim!");
+      reportForm.reset();
+
+    } catch (error) {
+      alert("Gagal mengirim laporan: " + error.message);
+    }
+  });
+}
+
+
 document.getElementById("analyzeAI").addEventListener("click", async function () {
   const button = this;
   const result = document.getElementById("aiResult");

@@ -7,253 +7,6 @@
 <title>SiberWaspada - Cek Penipuan Online</title>
 <style>
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Arial, sans-serif;
-  background: #0c1424;
-  color: #edf4ff;
-}
-
-header {
-  background: #111e32;
-  color: white;
-  padding: 25px 18px;
-  border-bottom: 1px solid #26364d;
-}
-
-header h2 {
-  margin: 0;
-  font-size: 25px;
-  letter-spacing: -.7px;
-}
-
-header p {
-  color: #aabbd1;
-  font-size: 13px;
-}
-
-nav {
-  position: sticky;
-  top: 8px;
-  z-index: 10;
-  width: fit-content;
-  max-width: 96%;
-  margin: 12px auto;
-  padding: 12px 17px;
-  display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  background: #1a2940;
-  border: 1px solid #34445c;
-  border-radius: 30px;
-}
-
-nav a {
-  color: #dceaff;
-  text-decoration: none;
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-nav a:hover {
-  color: #73caff;
-}
-
-main {
-  max-width: 760px;
-  margin: auto;
-  padding: 18px;
-}
-
-.hero {
-  background: linear-gradient(135deg, #1b3b61, #152840);
-  color: white;
-  padding: 30px 22px;
-  border: 1px solid #365372;
-  border-radius: 22px;
-}
-
-.hero h1 {
-  font-size: 29px;
-  letter-spacing: -1px;
-}
-
-.hero p {
-  color: #c2d2e7;
-  line-height: 1.7;
-}
-
-.card {
-  background: #152238;
-  padding: 21px;
-  border: 1px solid #293d59;
-  border-radius: 19px;
-  margin-top: 18px;
-}
-
-.card h3 {
-  color: #f0f6ff;
-}
-
-input,
-select,
-textarea {
-  width: 100%;
-  padding: 14px;
-  margin: 8px 0;
-  border: 1px solid #354762;
-  border-radius: 12px;
-  background: #0e192b;
-  color: white;
-  font-size: 14px;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #91a2ba;
-}
-
-select option {
-  background: #152238;
-  color: white;
-}
-
-input:focus,
-select:focus,
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont,
-    "SF Pro Display", "Segoe UI", sans-serif;
-  color: #f5f7ff;
-  background:
-    radial-gradient(ellipse at 15% 5%, #193e70 0%, transparent 45%),
-    linear-gradient(145deg, #080d19, #101a2d 60%, #080d19);
-  min-height: 100vh;
-}
-
-header {
-  text-align: center;
-  padding: 30px 18px 22px;
-  background: rgba(255,255,255,.055);
-  border-bottom: 1px solid rgba(255,255,255,.12);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-header h2 {
-  margin: 0;
-  font-size: 27px;
-  font-weight: 750;
-  letter-spacing: -1px;
-}
-
-header p {
-  color: #a9bad4;
-  font-size: 13px;
-}
-
-nav {
-  position: sticky;
-  top: 8px;
-  z-index: 10;
-  width: fit-content;
-  max-width: 96%;
-  margin: 13px auto;
-  padding: 12px 18px;
-  display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  border: 1px solid rgba(255,255,255,.2);
-  border-radius: 40px;
-  background: rgba(255,255,255,.10);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 5px 18px rgba(0,0,0,.15);
-}
-
-nav a {
-  color: #dceaff;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-nav a:hover {
-  color: #70d7ff;
-}
-
-main {
-  max-width: 850px;
-  margin: auto;
-  padding: 18px;
-}
-
-.hero {
-  padding: 38px 25px;
-  border-radius: 26px;
-  border: 1px solid rgba(255,255,255,.22);
-  background: linear-gradient(
-    135deg,
-    rgba(83,166,255,.22),
-    rgba(255,255,255,.055)
-  );
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 12px 30px rgba(0,0,0,.17);
-}
-
-.hero h1 {
-  font-size: clamp(29px, 6vw, 43px);
-  letter-spacing: -1.5px;
-  line-height: 1.15;
-}
-
-.hero p {
-  color: #c0cee3;
-  line-height: 1.8;
-}
-
-.card {
-  margin-top: 20px;
-  padding: 23px;
-  border-radius: 23px;
-  border: 1px solid rgba(255,255,255,.17);
-  background: rgba(255,255,255,.075);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 8px 24px rgba(0,0,0,.15);
-}
-
-.card h3 {
-  color: #f5f8ff;
-}
-
-input, select, textarea {
-  width: 100%;
-  padding: 14px;
-  margin: 8px 0;
-  border: 1px solid rgba(255,255,255,.17);
-  border-radius: 13px;
-  background: rgba(4,12,27,.55);
 
 * {
   box-sizing: border-box;
@@ -275,6 +28,7 @@ body {
     linear-gradient(145deg, #050505, #17191e 55%, #080808);
 }
 
+/* HEADER */
 header {
   text-align: center;
   padding: 30px 18px 22px;
@@ -296,6 +50,7 @@ header p {
   font-size: 13px;
 }
 
+/* NAVIGATION */
 nav {
   position: sticky;
   top: 8px;
@@ -312,7 +67,8 @@ nav {
   background: rgba(255,255,255,.14);
   backdrop-filter: blur(35px) saturate(180%);
   -webkit-backdrop-filter: blur(35px) saturate(180%);
-  box-shadow: 0 8px 30px rgba(0,0,0,.35),
+  box-shadow:
+    0 8px 30px rgba(0,0,0,.35),
     inset 0 1px 1px rgba(255,255,255,.25);
 }
 
@@ -328,12 +84,14 @@ nav a:hover {
   color: #cfcfd5;
 }
 
+/* MAIN */
 main {
   max-width: 850px;
   margin: auto;
   padding: 18px;
 }
 
+/* HERO */
 .hero {
   position: relative;
   overflow: hidden;
@@ -353,17 +111,6 @@ main {
     inset 0 1px 2px rgba(255,255,255,.35);
 }
 
-.hero::before,
-.card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 8%;
-  width: 55%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.8), transparent);
-}
-
 .hero h1 {
   font-size: clamp(29px, 6vw, 43px);
   letter-spacing: -1.5px;
@@ -375,6 +122,7 @@ main {
   line-height: 1.8;
 }
 
+/* CARDS */
 .card {
   position: relative;
   overflow: hidden;
@@ -394,10 +142,28 @@ main {
     inset 0 1px 2px rgba(255,255,255,.22);
 }
 
+.hero::before,
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  width: 55%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.8),
+    transparent
+  );
+  pointer-events: none;
+}
+
 .card h3 {
   color: #fff;
 }
 
+/* INPUT */
 input,
 select,
 textarea {
@@ -432,32 +198,57 @@ textarea:focus {
   outline: 2px solid rgba(255,255,255,.12);
 }
 
-
+/* ALL BUTTONS - WHITE LIQUID GLASS */
 button,
-button[type="button"],
-button[type="submit"],
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+button.btn,
 .btn,
 .btn-primary,
 .btn-secondary,
 .gps-button,
 #analyzeAI {
-  width: 100% !important;
-  padding: 14px !important;
+  display: block;
+  width: 100%;
+  padding: 14px;
   margin-top: 9px;
-  border: 1px solid rgba(255,255,255,.45) !important;
-  border-radius: 14px !important;
-  color: #fff !important;
+  border: 1px solid rgba(255,255,255,.48);
+  border-radius: 14px;
+  color: #fff;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 700;
-  background: rgba(255,255,255,.20) !important;
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  cursor: pointer;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.27),
+    rgba(255,255,255,.10)
+  );
+  backdrop-filter: blur(30px) saturate(190%);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
   box-shadow:
-    0 5px 18px rgba(255,255,255,.10),
-    inset 0 1px 3px rgba(255,255,255,.45);
+    0 6px 20px rgba(0,0,0,.20),
+    inset 0 1px 3px rgba(255,255,255,.55);
+  transition: background .2s ease, box-shadow .2s ease;
 }
 
+button:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+  background: rgba(255,255,255,.32);
+  box-shadow:
+    0 8px 24px rgba(0,0,0,.25),
+    inset 0 1px 4px rgba(255,255,255,.65);
+}
 
+button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+/* RESULT */
 .result {
   display: none;
   margin-top: 14px;
@@ -471,6 +262,7 @@ button[type="submit"],
   -webkit-backdrop-filter: blur(25px);
 }
 
+/* FOOTER */
 footer {
   text-align: center;
   padding: 30px 18px;
@@ -479,6 +271,7 @@ footer {
   border-top: 1px solid rgba(255,255,255,.18);
 }
 
+/* MOBILE */
 @media (max-width: 600px) {
   main {
     padding: 13px;

@@ -376,6 +376,13 @@ footer {
 <input id="reportType" placeholder="Jenis penipuan" required>
 <input id="reportedValue" placeholder="Nomor rekening / nomor telepon / username" required>
 <textarea id="description" rows="4" placeholder="Ceritakan kronologi kejadian" required></textarea>
+
+<button type="button" id="analyzeAI">
+  ✨ Analisis dengan AI Gemini
+</button>
+
+<div class="result" id="aiResult"></div>
+
 <button type="submit">Kirim Laporan</button>
 </form>
 <p class="note">Versi awal ini belum mengirim laporan ke server. Jangan masukkan NIK, alamat rumah, password, atau data sensitif di sini.</p>

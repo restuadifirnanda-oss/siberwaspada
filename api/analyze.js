@@ -58,30 +58,49 @@ Jika bukti tidak cukup, katakan demikian.
 let response;
 let data;
 
-for (let attempt = 1; attempt <= 3; attempt++) {
-  response = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey
-      },
-      body: JSON.stringify({
-        contents: [
-          {
-            parts: [{ text: prompt }]
-          }
-        ],
-        generationConfig: {
-          maxOutputTokens: 700,
-          temperature: 0.3
-        }
-      })
-    }
-  );
 
-  data = await response.json();
+for (let attempt = 1; attempt <= 3; attempt++) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+
+  try {
+    response = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey
+        },
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [{ text: prompt }]
+            }
+          ],
+          generationConfig: {
+            maxOutputTokens: 700,
+            temperature: 0.3
+          }
+        }),
+        signal: controller.signal
+      }
+    );
+
+    data = await response.json();
+
+  } catch (error) {
+    if (error.name === "AbortError") {
+      return res.status(504).json({
+        error: "Gemini terlalu lama merespons. Silakan coba lagi."
+      });
+    }
+
+    throw error;
+
+  } finally {
+    clearTimeout(timeout);
+  }
 
   if (response.ok || response.status !== 503 || attempt === 3) {
     break;

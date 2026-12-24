@@ -78,11 +78,14 @@ Jika bukti tidak cukup, katakan demikian.
 
     const data = await response.json();
 
-    if (!response.ok) {
-      return res.status(502).json({
-        error: "Layanan Gemini sedang bermasalah. Coba lagi nanti."
-      });
-    }
+   if (!response.ok) {
+  console.error("Gemini error:", response.status, data.error);
+
+  return res.status(502).json({
+    error: "Gemini error " + response.status + ": " +
+      (data.error?.message || "Penyebab belum diketahui.")
+  });
+   }
 
     const analysis =
       data.candidates?.[0]?.content?.parts

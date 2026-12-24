@@ -428,6 +428,54 @@ footer {
 </footer>
 
 <script>
+
+document.getElementById("analyzeAI").addEventListener("click", async function () {
+  const button = this;
+  const result = document.getElementById("aiResult");
+
+  const reportType = document.getElementById("reportType").value.trim();
+  const reportValue = document.getElementById("reportedValue").value.trim();
+  const description = document.getElementById("description").value.trim();
+
+  if (!reportType || !reportValue || !description) {
+    result.style.display = "block";
+    result.textContent = "Lengkapi formulir laporan terlebih dahulu.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "AI sedang menganalisis...";
+  result.style.display = "block";
+  result.textContent = "Mohon tunggu, Gemini sedang memeriksa laporan.";
+
+  try {
+    const response = await fetch("/api/analyze", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        reportType,
+        reportValue,
+        description
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Analisis gagal.");
+    }
+
+    result.textContent = data.analysis || "AI tidak memberikan hasil.";
+  } catch (error) {
+    result.textContent = "Gagal menganalisis: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "✨ Analisis dengan AI Gemini";
+  }
+});
+
 document.getElementById("getLocation").addEventListener("click", function () {
   const result = document.getElementById("locationResult");
   const map = document.getElementById("locationMap");

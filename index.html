@@ -345,6 +345,7 @@ footer {
 <a href="#periksa">Periksa</a>
 <a href="#lapor">Lapor</a>
 <a href="#tentang">Tentang</a>
+<a href="#lokasi">Lokasi GPS</a>
 </nav>
 
 <main>
@@ -379,7 +380,36 @@ footer {
 </form>
 <p class="note">Versi awal ini belum mengirim laporan ke server. Jangan masukkan NIK, alamat rumah, password, atau data sensitif di sini.</p>
 </section>
+<section class="card" id="lokasi">
+  <h3>📍 Deteksi Lokasi GPS</h3>
 
+  <p class="note">
+    Bagikan lokasi perangkat secara sukarela.
+    Browser akan meminta izin lokasi.
+  </p>
+
+  <button type="button" id="getLocation">
+    📡 Aktifkan GPS Saya
+  </button>
+
+  <div class="result" id="locationResult">
+    Lokasi belum diambil.
+  </div>
+
+  <div id="mapContainer" style="display:none;margin-top:15px;">
+    <iframe
+      id="locationMap"
+      width="100%"
+      height="280"
+      style="border:0;border-radius:15px;"
+      loading="lazy">
+    </iframe>
+  </div>
+
+  <button type="button" id="openMaps" style="display:none;">
+    Buka di Google Maps
+  </button>
+</section>
 <section class="card" id="tentang">
 <h3>Tentang SiberWaspada</h3>
 <p>SiberWaspada merupakan proyek informasi dan pelaporan dugaan penipuan digital untuk membantu masyarakat lebih waspada saat bertransaksi online.</p>
@@ -391,6 +421,63 @@ footer {
 </footer>
 
 <script>
+document.getElementById("getLocation").addEventListener("click", function () {
+  const result = document.getElementById("locationResult");
+  const map = document.getElementById("locationMap");
+  const container = document.getElementById("mapContainer");
+  const open = document.getElementById("openMaps");
+  const button = this;
+
+  if (!navigator.geolocation) {
+    result.style.display = "block";
+    result.textContent = "Browser tidak mendukung GPS.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Mencari lokasi...";
+
+  navigator.geolocation.getCurrentPosition(
+    function (position) {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+      const accuracy = Math.round(position.coords.accuracy);
+
+      result.style.display = "block";
+      result.innerHTML = `
+        <b>Lokasi berhasil ditemukan!</b><br>
+        Latitude: ${lat.toFixed(6)}<br>
+        Longitude: ${lon.toFixed(6)}<br>
+        Akurasi: ±${accuracy} meter
+      `;
+
+      const delta = 0.005;
+      map.src = "https://www.openstreetmap.org/export/embed.html?bbox=" +
+        [lon-delta, lat-delta, lon+delta, lat+delta].join(",") +
+        "&layer=mapnik&marker=" + lat + "," + lon;
+
+      container.style.display = "block";
+      open.style.display = "block";
+      open.onclick = function () {
+        window.open("https://www.google.com/maps?q=" + lat + "," + lon, "_blank");
+      };
+
+      button.disabled = false;
+      button.textContent = "Perbarui Lokasi";
+    },
+    function (error) {
+      result.style.display = "block";
+      result.textContent = error.message;
+      button.disabled = false;
+      button.textContent = "Coba Lagi";
+    },
+    {
+      enableHighAccuracy: true,
+      timeout: 20000,
+      maximumAge: 0
+    }
+  );
+});
 document.getElementById("checkForm").addEventListener("submit",function(e){
  e.preventDefault();
  const type=document.getElementById("type").value;

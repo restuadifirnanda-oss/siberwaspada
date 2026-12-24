@@ -54,38 +54,51 @@ Jika bukti tidak cukup, katakan demikian.
 `;
 
   try {
-    const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey
-        },
-        body: JSON.stringify({
-          contents: [
-            {
-              parts: [{ text: prompt }]
-            }
-          ],
-          generationConfig: {
-            maxOutputTokens: 700,
-            temperature: 0.3
+    
+let response;
+let data;
+
+for (let attempt = 1; attempt <= 3; attempt++) {
+  response = await fetch(
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey
+      },
+      body: JSON.stringify({
+        contents: [
+          {
+            parts: [{ text: prompt }]
           }
-        })
-      }
-    );
+        ],
+        generationConfig: {
+          maxOutputTokens: 700,
+          temperature: 0.3
+        }
+      })
+    }
+  );
 
-    const data = await response.json();
+  data = await response.json();
 
-   if (!response.ok) {
+  if (response.ok || response.status !== 503 || attempt === 3) {
+    break;
+  }
+
+  await new Promise(resolve => setTimeout(resolve, attempt * 2000));
+}
+
+if (!response.ok) {
   console.error("Gemini error:", response.status, data.error);
 
   return res.status(502).json({
     error: "Gemini error " + response.status + ": " +
       (data.error?.message || "Penyebab belum diketahui.")
   });
-   }
+}
+
 
     const analysis =
       data.candidates?.[0]?.content?.parts
